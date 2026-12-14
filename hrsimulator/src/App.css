@@ -1,0 +1,589 @@
+/* ========= Meniu principal (bară de sus) — paletă albastru / lizibilitate ========= */
+.mainToolbar {
+  --tb-bg-top: #f4f9ff;
+  --tb-bg-bottom: #e2eefc;
+  --tb-border: rgba(30, 64, 175, 0.2);
+  --tb-shadow: 0 2px 14px rgba(15, 23, 42, 0.05);
+  --tb-text: #0c4a6e;
+  --tb-text-strong: #082f49;
+  --tb-muted: #0369a1;
+  --tb-link-hover-bg: rgba(255, 255, 255, 0.88);
+  --tb-link-border: rgba(37, 99, 235, 0.28);
+  --tb-accent: #2563eb;
+
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.35rem;
+  padding: 0.28rem 0.65rem 0.28rem 0.55rem;
+  margin: 0 0 0.75rem;
+  border: 1px solid var(--tb-border);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(244, 249, 255, 0.94) 0%, rgba(226, 238, 252, 0.94) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--tb-shadow);
+}
+
+/* Titlu aplicație (sus) + mascotă (fără legătură cu toolbar-ul) */
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0.35rem 0 0.35rem;
+  padding: 0.25rem 0.55rem 0.25rem 0.3rem;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.app-brand:hover {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(37, 99, 235, 0.18);
+  box-shadow: 0 2px 14px rgba(37, 99, 235, 0.1);
+  transform: translateY(-1px);
+}
+
+.app-brand:active {
+  transform: translateY(0);
+}
+
+.app-brand:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.app-brand__mascot {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 10px 20px rgba(15, 23, 42, 0.08));
+}
+
+.app-brand__title {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  line-height: 1.05;
+  color: #0f172a;
+}
+
+@media (max-width: 768px) {
+  .app-brand__mascot {
+    width: 54px;
+    height: 54px;
+  }
+}
+
+/* Buton burger – vizibil doar pe ecrane mici */
+.toolbar-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 2.05rem;
+  height: 2.05rem;
+  padding: 0.28rem;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--tb-link-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.toolbar-burger:hover {
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.12);
+}
+
+.toolbar-burger:focus-visible {
+  outline: 2px solid var(--tb-accent);
+  outline-offset: 2px;
+}
+
+.toolbar-burger-linie {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--tb-text-strong);
+  border-radius: 2px;
+}
+
+.toolbar-nav-links {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+}
+
+.grupPrincipal {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.35rem;
+}
+
+.grupLogin {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem 0.55rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.toolbar-login-cluster {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem 0.55rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* Zona utilizator: nume mare, rol gri dedesubt; click pe nume → dropdown Deconectare */
+.toolbar-user-menu-wrap {
+  position: relative;
+  display: inline-block;
+  text-align: right;
+  max-width: min(18rem, 100%);
+}
+
+.toolbar-user-trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.12rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.15rem 0.4rem 0.2rem 0.45rem;
+  font: inherit;
+  cursor: pointer;
+  text-align: right;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.toolbar-user-trigger-top {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.toolbar-user-trigger:hover {
+  background: rgba(255, 255, 255, 0.65);
+  border-color: rgba(37, 99, 235, 0.2);
+}
+
+.toolbar-user-trigger:focus-visible {
+  outline: 2px solid var(--tb-accent);
+  outline-offset: 2px;
+}
+
+.toolbar-user-trigger[aria-expanded='true'] {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(37, 99, 235, 0.28);
+}
+
+.toolbar-user-name {
+  display: block;
+  font-weight: 700;
+  font-size: 1.02rem;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--tb-text-strong);
+  max-width: 16rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toolbar-user-role {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #6c757d;
+  max-width: 16rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toolbar-user-trigger-chevron {
+  display: block;
+  width: 0;
+  height: 0;
+  flex-shrink: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid rgba(73, 80, 87, 0.5);
+}
+
+.toolbar-user-trigger[aria-expanded='true'] .toolbar-user-trigger-chevron {
+  border-top-color: var(--tb-accent);
+}
+
+.toolbar-user-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  min-width: 11rem;
+  padding: 0.25rem;
+  background: #fff;
+  border: 1px solid rgba(30, 64, 175, 0.18);
+  border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+  z-index: 120;
+}
+
+.mainToolbar .toolbar-user-dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #495057;
+  text-decoration: none;
+  text-align: left;
+  border: none;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.mainToolbar .toolbar-user-dropdown-item:hover {
+  background: rgba(37, 99, 235, 0.08);
+  color: #c92a2a;
+}
+
+/* Link-uri nav — pill, contrast ridicat pe fundal deschis */
+.mainToolbar .articolMeniu {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  height: auto;
+  z-index: 0;
+}
+
+.mainToolbar .articolMeniu > a,
+.mainToolbar .articolMeniu-login-register a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem 0.72rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.01em;
+  color: var(--tb-text);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.mainToolbar .articolMeniu > a:hover,
+.mainToolbar .articolMeniu-login-register a:hover {
+  background: var(--tb-link-hover-bg);
+  border-color: var(--tb-link-border);
+  color: var(--tb-text-strong);
+  box-shadow: 0 1px 6px rgba(37, 99, 235, 0.1);
+}
+
+.mainToolbar .articolMeniu > a:focus-visible,
+.mainToolbar .articolMeniu-login-register a:focus-visible {
+  outline: 2px solid var(--tb-accent);
+  outline-offset: 2px;
+}
+
+.mainToolbar .articolMeniu-login-register {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.35rem;
+  padding: 0.12rem 0.1rem;
+  font-size: 0.8rem;
+  color: var(--tb-muted);
+}
+
+.mainToolbar .articolMeniu-login-register > span[aria-hidden] {
+  color: rgba(3, 105, 161, 0.45);
+  user-select: none;
+}
+
+/* Ecrane mici: doar butonul burger vizibil, meniul se deschide la click */
+@media (max-width: 768px) {
+  .toolbar-burger {
+    display: flex;
+  }
+
+  .toolbar-nav-links {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    padding: 0.65rem 0.75rem;
+    margin-top: 0;
+    background: linear-gradient(180deg, #f8fbff 0%, #e8f2fc 100%);
+    border: 1px solid var(--tb-border);
+    border-radius: 10px;
+    box-shadow: 0 12px 40px rgba(15, 23, 42, 0.12);
+    z-index: 100;
+  }
+
+  .toolbar-nav-links.toolbar-nav-links-deschis {
+    display: flex;
+  }
+
+  .mainToolbar .grupPrincipal,
+  .mainToolbar .grupLogin {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .mainToolbar .grupPrincipal {
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid rgba(30, 64, 175, 0.12);
+  }
+
+  .mainToolbar .articolMeniu > a,
+  .mainToolbar .articolMeniu-login-register a {
+    width: 100%;
+    justify-content: center;
+    padding: 0.42rem 0.85rem;
+  }
+
+  .mainToolbar .toolbar-user-menu-wrap {
+    max-width: none;
+    width: 100%;
+    text-align: center;
+  }
+
+  .mainToolbar .toolbar-user-trigger {
+    align-items: center;
+    text-align: center;
+    padding: 0.35rem 0.5rem;
+  }
+
+  .mainToolbar .toolbar-user-trigger-top {
+    justify-content: center;
+  }
+
+  .mainToolbar .toolbar-user-name,
+  .mainToolbar .toolbar-user-role {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .mainToolbar .toolbar-user-dropdown {
+    right: auto;
+    left: 0;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .mainToolbar .toolbar-login-cluster {
+    flex-direction: column;
+    width: 100%;
+    align-items: stretch;
+  }
+}
+
+.optiuneJob {
+  padding: 0.85rem 0.9rem;
+  margin: 0.5rem 0;
+  border: 1px solid rgba(2, 132, 199, 0.20);
+  border-radius: 14px;
+  display: flex;
+  gap: 1rem;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  transition: box-shadow 140ms ease, transform 140ms ease, border-color 140ms ease;
+}
+
+.optiuneJob:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+  border-color: rgba(2, 132, 199, 0.32);
+}
+
+.optiuneJob h3 {
+  padding-top: 0;
+  margin-top: 0;
+}
+.informatiiJob {
+  /*background:silver;*/
+  clear: both;
+  /*flex:auto;*/
+  width: 80%;
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+
+.job-titlu {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.25;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+
+.job-meta {
+  margin: 0.35rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  color: #475569;
+  font-size: 0.85rem;
+}
+
+.job-meta__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(2, 132, 199, 0.08);
+  border: 1px solid rgba(2, 132, 199, 0.14);
+  color: #0f172a;
+}
+
+.job-meta__sep {
+  color: rgba(100, 116, 139, 0.85);
+}
+
+.job-descriere {
+  margin: 0.65rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #1f2937;
+  white-space: pre-line; /* păstrează newline-urile din descriere */
+  max-width: 78ch;
+  padding: 0.65rem 0.75rem;
+  background: linear-gradient(180deg, rgba(148, 163, 184, 0.10), rgba(148, 163, 184, 0.05));
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 12px;
+  position: relative;
+}
+
+.job-descriere strong {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* Preview estetic: 4 linii max (fără să lipească rândurile între ele) */
+.job-descriere:not(.job-descriere--expanded) {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.job-descriere--collapsed {
+  padding-bottom: 1.05rem; /* loc pentru „show more” */
+}
+
+/* „show more” mic, ca înainte, dar ancorat la finalul preview-ului */
+.job-descriere-toggle-inline {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.55rem;
+  background: transparent;
+  border: none;
+  color: #6b7280;
+  font-size: 0.78rem;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+.job-descriere-toggle-inline::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  bottom: 0;
+  width: 4.5rem;
+  height: 1.2rem;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(241,245,249,0.95));
+}
+
+.job-descriere--empty {
+  color: #6c757d;
+}
+
+.divAplicaJob {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.35rem;
+  /*background:cyan;*/
+}
+
+.aplicaJob {
+  border-radius: 12px;
+  border: 1px solid rgba(2, 132, 199, 0.35);
+  background: linear-gradient(180deg, #0ea5e9, #0284c7);
+  color: #ffffff;
+  padding: 0.55rem 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 18px rgba(2, 132, 199, 0.22);
+  transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+}
+
+.aplicaJob:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.02);
+  box-shadow: 0 14px 24px rgba(2, 132, 199, 0.28);
+}
+
+.aplicaJob:active {
+  transform: translateY(0px);
+}
+
+.toggleDescriere {
+  background: transparent;
+  border: none;
+  color: #6b7280;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  margin-top: 0.45rem;
+  padding: 0;
+}
+
+.toggleDescriere:hover {
+  color: #4b5563;
+}

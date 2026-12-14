@@ -1,0 +1,256 @@
+/* Componente specifice editare post — shell vizual în CereriList.css (.cereri-edit-modal) */
+
+.cereri-edit-modal .modal-edit-picker {
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: var(--cl-radius-md);
+  background: rgba(255, 255, 255, 0.85);
+  overflow: hidden;
+}
+
+.cereri-edit-modal .modal-edit-picker__head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.75rem;
+  border: none;
+  background: rgba(248, 250, 252, 0.9);
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--cl-ease);
+}
+
+.cereri-edit-modal .modal-edit-picker__head:hover {
+  background: rgba(239, 246, 255, 0.85);
+}
+
+.cereri-edit-modal .modal-edit-picker__title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--cl-slate-600);
+}
+
+.cereri-edit-modal .modal-edit-picker__count {
+  margin-left: auto;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--cl-blue-mid);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.cereri-edit-modal .modal-edit-picker__chev {
+  font-size: 0.9rem;
+  color: var(--cl-slate-500);
+}
+
+.cereri-edit-modal .modal-edit-picker__head[aria-expanded='true'] .modal-edit-picker__chev {
+  transform: rotate(180deg);
+}
+
+.cereri-edit-modal .modal-edit-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.5rem 0.75rem 0.15rem;
+}
+
+.cereri-edit-modal .modal-edit-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid rgba(59, 130, 246, 0.28);
+  background: rgba(239, 246, 255, 0.85);
+  color: var(--cl-blue-dark);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.cereri-edit-modal .modal-edit-chip__x {
+  width: 1.2rem;
+  height: 1.2rem;
+  border: none;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--cl-blue-mid);
+  cursor: pointer;
+  line-height: 1;
+  font-size: 0.95rem;
+}
+
+.cereri-edit-modal .modal-edit-picker__empty {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--cl-slate-500);
+}
+
+.cereri-edit-modal .modal-edit-picker__panel {
+  border-top: 1px solid rgba(226, 232, 240, 0.95);
+  padding: 0.55rem 0.75rem 0.75rem;
+  background: #fff;
+}
+
+.cereri-edit-modal .modal-edit-picker__list {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-height: min(32vh, 200px);
+  overflow-y: auto;
+}
+
+.cereri-edit-modal .modal-edit-picker__row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  border: 1px solid var(--cl-slate-200);
+  border-radius: var(--cl-radius-sm);
+  padding: 0.45rem 0.55rem;
+  background: var(--cl-white);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--cl-ease), background var(--cl-ease);
+}
+
+.cereri-edit-modal .modal-edit-picker__row:hover {
+  border-color: rgba(59, 130, 246, 0.38);
+  background: rgba(239, 246, 255, 0.45);
+}
+
+.cereri-edit-modal .modal-edit-picker__row--checked {
+  border-color: rgba(59, 130, 246, 0.4);
+  background: rgba(239, 246, 255, 0.7);
+}
+
+.cereri-edit-modal .modal-edit-picker__row-name {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  color: var(--cl-slate-800);
+}
+
+.cereri-edit-modal .modal-edit-picker__row-sub {
+  display: block;
+  margin-top: 0.08rem;
+  font-size: 0.75rem;
+  color: var(--cl-slate-500);
+}
+
+.cereri-edit-modal .modal-edit-picker__row-check {
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--cl-blue-mid);
+  background: rgba(37, 99, 235, 0.1);
+}
+
+.cereri-edit-modal .modal-edit-picker__nope {
+  padding: 0.5rem 0.15rem;
+  font-size: 0.8125rem;
+  color: var(--cl-slate-500);
+}
+
+.cereri-edit-modal .modal-edit-hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--cl-slate-600);
+  line-height: 1.45;
+}
+
+.cereri-edit-modal .modal-edit-upload {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.55rem 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.cereri-edit-modal .modal-edit-upload__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cereri-edit-modal .modal-edit-upload__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.85rem;
+  min-height: 2.25rem;
+  border-radius: var(--cl-radius-sm);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: linear-gradient(135deg, var(--cl-blue) 0%, var(--cl-blue-mid) 100%);
+  color: #fff;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+  transition: filter var(--cl-ease), box-shadow var(--cl-ease);
+}
+
+.cereri-edit-modal .modal-edit-upload__btn:hover {
+  filter: brightness(1.05);
+}
+
+.cereri-edit-modal .modal-edit-upload__meta {
+  min-width: 0;
+  padding: 0.55rem 0.7rem;
+  min-height: 2.25rem;
+  border: 1px dashed var(--cl-slate-200);
+  border-radius: var(--cl-radius-md);
+  color: var(--cl-slate-500);
+  background: rgba(248, 250, 252, 0.8);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cereri-edit-modal .modal-edit-fisier-actiuni {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  margin-top: 0.55rem;
+  font-size: 0.8125rem;
+}
+
+.cereri-edit-modal .modal-edit-fisier-nume {
+  flex: 1 1 100%;
+  color: var(--cl-slate-600);
+}
+
+.cereri-edit-modal .modal-edit-fisier-preview {
+  margin: 0.4rem 0 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--cl-green-mid);
+}
+
+@media (max-width: 640px) {
+  .cereri-edit-modal .modal-edit-upload {
+    grid-template-columns: 1fr;
+  }
+}
